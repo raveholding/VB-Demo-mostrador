@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Post-armado V27.45 de las demos Mostrador/Mayorista/Distribuidora (estética Vincular Business).
+Uso: python3 vb_post.py <carpeta con index.html y sw.js>
+- Finanzas habilitado en todos los canales (entra en el plan de la demo y en la barra).
+- Service worker sin la espera de 7 s que mostraba la versión vieja guardada."""
+import sys,os,re
+d=sys.argv[1];p=os.path.join(d,'index.html');s=open(p,encoding='utf8').read();n0=len(s)
+def rep(a,b,cnt=1):
+    global s
+    if a not in s and b in s: return
+    if a not in s: raise SystemExit('no encontrado: '+a[:80])
+    s=s.replace(a,b,cnt)
+rep("{t:'Finanzas',plan:'total',","{t:'Finanzas',plan:'esencial',")
+rep("const COM=['inicio','vender','caja','arqueo','cierres',","const COM=['inicio','vender','caja','arqueo','cierres','finanzas',")
+rep("const DIS=['inicio','vender','caja','arqueo','cierres',","const DIS=['inicio','vender','caja','arqueo','cierres','finanzas',")
+rep("if(typeof UX_SEC_OF==='object'){['depositos','inventariof'","if(typeof UX_SEC_OF==='object'&&typeof QS_OF!=='object'){['depositos','inventariof'")
+CSS='<style id="vb-post-css">@media(max-width:560px){#as-open{font-size:0!important;padding:.45rem .65rem!important;min-width:0}#as-open::before{content:"✨";font-size:1.1rem}}</style>'
+if 'vb-post-css' not in s: s=s.replace('</head>',CSS+'</head>',1)
+if 'vb-seed-cierres' in s: s=s[:s.find('<script id="vb-seed-cierres">')]+s[s.find('</script>',s.find('<script id="vb-seed-cierres">'))+10:]
+seed=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'seed_cierres.js'),encoding='utf8').read()
+i=s.rfind('</body>');s=s[:i]+'<script id="vb-seed-cierres">'+seed+'</script>\n'+s[i:]
+open(p,'w',encoding='utf8').write(s)
+w=os.path.join(d,'sw.js');t=open(w,encoding='utf8').read()
+t=re.sub(r"\n\s*setTimeout\(\(\)=>caches\.match\('\./'\)\.then\(m=>\{if\(m\)fin\(m\);\}\),7000\);\}\)\);return;\}","}));return;}",t)
+assert '7000' not in t
+open(w,'w',encoding='utf8').write(t)
+print('post ok',d,len(s)-n0)
