@@ -4226,8 +4226,8 @@ A.emptyDemo=()=>confirmBox('Borrar todo y empezar vacío','Se borran productos, 
    const st=document.createElement('style');st.textContent='html.vb-bajo #as-open,html.vb-bajo #as-dock,html.vb-bajo [data-act=fdNfc],html.vb-bajo [data-act=cbNfc],html.vb-bajo [data-act=hrNfcWrite],html.vb-bajo [data-act=cuNfc],html.vb-bajo [data-act=nfcLink],html.vb-bajo [data-act=nfcManual],html.vb-bajo [data-act=nfcSetup],html.vb-bajo [data-act=nfcTest],html.vb-bajo [data-act=nfcList],html.vb-bajo [data-act=nfcLiveToggle]{display:none!important}.vb-add-l{display:grid;gap:.6rem;margin-top:.6rem}.vb-add-i{display:flex;gap:.8rem;align-items:center;padding:.85rem 1rem;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--gold) 6%,var(--card))}.vb-add-ic{font-size:1.5rem;flex:0 0 auto}.vb-add-i .btn{flex:0 0 auto}@media(max-width:600px){.vb-add-i{flex-wrap:wrap}.vb-add-i .btn{width:100%;text-align:center}}';
    (document.head||document.documentElement).appendChild(st);
    const marca=()=>{try{document.documentElement.classList.toggle('vb-bajo',BAJO());}catch(e){}};marca();setInterval(marca,1500);}
-  const COM=['inicio','vender','caja','arqueo','cierres','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','presup','mermas','inventario','precios','etiquetas','inventariof','proveedores','clientes','fidel','cupones','config','roles','modulos','dispositivos','auditoria'];
-  const DIS=['inicio','vender','caja','arqueo','cierres','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','finanzas','pedidosv','preventa','pvcli','pvped','pvlisto','cambios','devoluciones','carga','torre','reparto','copiloto','depositos','acopios','inventario','inventariof','precios','etiquetas','proveedores','clientes','portalb2b','personal','vales','equipo','config','roles','modulos','dispositivos','auditoria'];
+  const COM=['inicio','vender','caja','arqueo','cierres','presup','mermas','inventario','precios','etiquetas','inventariof','proveedores','clientes','fidel','cupones','config','roles','modulos','dispositivos','auditoria'];
+  const DIS=['inicio','vender','caja','arqueo','cierres','pedidosv','preventa','pvcli','pvped','pvlisto','cambios','devoluciones','carga','torre','reparto','copiloto','depositos','acopios','inventario','inventariof','precios','etiquetas','proveedores','clientes','portalb2b','personal','vales','equipo','config','roles','modulos','dispositivos','auditoria'];
   const IC={min:'M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6',both:'M3 21V9l9-6 9 6v12M8 21v-7h8v7M3 12h18',may:'M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',todo:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5'};
   /* V27.24 · Club de clientes y Atención al cliente: lo que nos distingue. Va en todas las demos desde Mayorista. */
   const CLUB=['clientes','fidel','fidplus','cupones','monedero','menuadmin','crm','push','botwa'];
@@ -12358,7 +12358,7 @@ const GI_EXIST=[
  {t:'Venta mayorista por presentaciones, listas y acuerdos',plan:'mayorista',on:()=>!!(S.cfg.wholesale&&S.cfg.wholesale.on),scr:'config'},
  {t:'Reparto, despacho y rendición',plan:'mayorista',on:()=>typeof repCfg==='function'&&!!repCfg().on,scr:'reparto'},
  {t:'Recursos Humanos',plan:'mayorista',on:()=>typeof hrOn==='function'&&hrOn(),scr:'rrhh'},
- {t:'Finanzas',plan:'esencial',on:()=>typeof finOn==='function'&&finOn(),scr:'finanzas'},
+ {t:'Finanzas',plan:'total',on:()=>typeof finOn==='function'&&finOn(),scr:'finanzas'},
  {t:'Contabilidad de gestión',plan:'total',on:()=>typeof acOn==='function'&&acOn(),scr:'contable'},
  {t:'Atención al cliente (CRM omnicanal)',plan:'mayorista',on:()=>typeof crmCfg==='function'&&!!crmCfg().on,scr:'crm'},
  {t:'Notificaciones push',plan:'mayorista',on:()=>typeof pushOn==='function'&&pushOn(),scr:'push'}];
@@ -15450,6 +15450,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
 pill.addEventListener('click',open);
 function mount(){document.body.appendChild(pill);document.body.appendChild(ov);var seen=false;try{seen=localStorage.getItem(K)==='1';}catch(e){}if(!seen)setTimeout(open,1500);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!--/vb-guia-->
+<script id="vb-sin-fin">/* Demo VB · Finanzas y Contabilidad no se muestran en las demos (se habilitan sólo si el cliente las pide):
+   fuera de la barra, de la búsqueda, de Módulos y de los avisos. */
+(function(){function off(){try{if(typeof SCREENS!=='object'||!SCREENS)return;['finanzas','contable'].forEach(k=>{if(SCREENS[k])SCREENS[k].show=()=>false;});
+ if(typeof GI_MODS!=='undefined'&&Array.isArray(GI_MODS))for(let i=GI_MODS.length-1;i>=0;i--){const m=GI_MODS[i];if(m&&(/^(finanzas|contable)$/.test(m.scr||'')||/^(Finanzas|Contabilidad)/.test(m.t||'')))GI_MODS.splice(i,1);}
+ if(typeof S==='object'&&S&&S.cfg){S.cfg.fin=Object.assign(S.cfg.fin||{},{on:false});S.cfg.acct=Object.assign(S.cfg.acct||{},{on:false});}
+ if(typeof NAV!=='undefined'&&Array.isArray(NAV))for(let i=NAV.length-1;i>=0;i--)if(NAV[i]&&(NAV[i][0]==='finanzas'||NAV[i][0]==='contable'))NAV.splice(i,1);}catch(e){}}
+ off();let n=0;const t=setInterval(()=>{off();if(++n>20)clearInterval(t);},300);})();
+</script>
 <script id="vb-seed-cierres">/* Demo VB · cierres de caja de ejemplo: un turno por día con su corte Z sellado (sólo si la demo no tiene cierres). */
 (function(){
  function seed(){

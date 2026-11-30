@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Post-armado V27.45 de las demos Mostrador/Mayorista/Distribuidora (estética Vincular Business).
 Uso: python3 vb_post.py <carpeta con index.html y sw.js>
-- Finanzas habilitado en todos los canales (entra en el plan de la demo y en la barra).
+- Finanzas y Contabilidad ocultos (sólo se habilitan si el cliente los pide).
+- Un cierre de caja sellado por día con los datos de ejemplo.
 - Service worker sin la espera de 7 s que mostraba la versión vieja guardada."""
 import sys,os,re
 d=sys.argv[1];p=os.path.join(d,'index.html');s=open(p,encoding='utf8').read();n0=len(s)
@@ -10,12 +11,15 @@ def rep(a,b,cnt=1):
     if a not in s and b in s: return
     if a not in s: raise SystemExit('no encontrado: '+a[:80])
     s=s.replace(a,b,cnt)
-rep("{t:'Finanzas',plan:'total',","{t:'Finanzas',plan:'esencial',")
-rep("const COM=['inicio','vender','caja','arqueo','cierres',","const COM=['inicio','vender','caja','arqueo','cierres','finanzas',")
-rep("const DIS=['inicio','vender','caja','arqueo','cierres',","const DIS=['inicio','vender','caja','arqueo','cierres','finanzas',")
+# (deshace el armado anterior que habilitaba Finanzas)
+s=s.replace("{t:'Finanzas',plan:'esencial',","{t:'Finanzas',plan:'total',")
+s=re.sub(r"'cierres',(?:'finanzas',)+","'cierres',",s)
 rep("if(typeof UX_SEC_OF==='object'){['depositos','inventariof'","if(typeof UX_SEC_OF==='object'&&typeof QS_OF!=='object'){['depositos','inventariof'")
 CSS='<style id="vb-post-css">@media(max-width:560px){#as-open{font-size:0!important;padding:.45rem .65rem!important;min-width:0}#as-open::before{content:"✨";font-size:1.1rem}}</style>'
 if 'vb-post-css' not in s: s=s.replace('</head>',CSS+'</head>',1)
+sf=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sin_finanzas.js'),encoding='utf8').read()
+if 'vb-sin-fin' not in s:
+    i=s.rfind('</body>');s=s[:i]+'<script id="vb-sin-fin">'+sf+'</script>\n'+s[i:]
 if 'vb-seed-cierres' in s: s=s[:s.find('<script id="vb-seed-cierres">')]+s[s.find('</script>',s.find('<script id="vb-seed-cierres">'))+10:]
 seed=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'seed_cierres.js'),encoding='utf8').read()
 i=s.rfind('</body>');s=s[:i]+'<script id="vb-seed-cierres">'+seed+'</script>\n'+s[i:]
