@@ -22,3 +22,9 @@ Demo para **almacenes, kioscos, autoservicios y comercios de barrio** que venden
 Sale de la fuente del Sistema VB (repositorio AlmacenRAVE): `sh tools/demos/build-demos.sh <salida>` compila Mostrador, Mayorista y Distribuidora (con `QA=1 POS3=1`). Después, en cada carpeta: `python3 tools/vb_guia.py <clave> index.html` y `python3 tools/vb_post.py <carpeta>` (cierres de ejemplo, Finanzas oculto y service worker).
 
 Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.vincularbusiness.com.ar/ · vincularbusiness@gmail.com · *“Tu idea, en buenas manos.”*
+
+## V27.46 · cobros, legales de la web y venta fraccionada (30/11/2026)
+- **Vender fraccionado:** en Vender, cada renglón tiene «✂️ Fraccionar»: ¼, ½, ¾, otra fracción, por importe ($) o unidades sueltas del envase (cigarrillos, huevos, caramelos); el precio y el stock se descuentan en proporción.
+- **Aviso de transferencias:** cuando una venta o cobro entra por transferencia o QR, el sistema confirma **por voz** y con **notificación** que la plata ya impactó (botón «💸 Cobros» con el historial, voz y notificaciones activables y «Simular transferencia»). En la demo la acreditación es simulada; en el sistema del cliente se conecta con su cuenta de Mercado Pago u otra billetera.
+- **Pie de la web:** razón social, CUIT, condición frente al IVA, domicilio y contacto, con el **QR de Data Fiscal (F. 960/D de ARCA)** y el **botón de arrepentimiento** (Res. 424/2020): sin registrarse, entrega un código de identificación al instante y el pedido aparece en «💸 Cobros → Arrepentimientos». Los datos fiscales son de ejemplo.
+- Módulo común en `tools/vb_comercio.js` con la configuración `tools/vb_comercio_cfg.js`; se aplica con `python3 tools/vb_comercio.py index.html` (incluido en el armado).

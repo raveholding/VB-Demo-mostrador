@@ -29,3 +29,8 @@ t=re.sub(r"\n\s*setTimeout\(\(\)=>caches\.match\('\./'\)\.then\(m=>\{if\(m\)fin\
 assert '7000' not in t
 open(w,'w',encoding='utf8').write(t)
 print('post ok',d,len(s)-n0)
+
+# V27.46 · pie fiscal, arrepentimiento, aviso de transferencias y vender fraccionado
+_vc=os.path.join(os.path.dirname(os.path.abspath(__file__)),'vb_comercio.py')
+if os.path.exists(_vc):
+    import subprocess;subprocess.run([sys.executable,_vc,p],check=True)
