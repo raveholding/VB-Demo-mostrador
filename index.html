@@ -17074,7 +17074,7 @@ const PV_IC=[[/chocolate|bomb[oó]n|barrita/i,'🍫'],[/\byerba|\bmate\b/i,'🧉
  [/alfajor|galleti|bizcoch|oblea/i,'🍪'],[/chicle|caramelo|gomit|pastilla|golosina/i,'🍬'],[/papas|snack|man[ií]|chizito|palito/i,'🥔'],[/\bpan\b|tostada|grisin/i,'🍞'],[/harina|polenta/i,'🌾'],[/huevo/i,'🥚'],
  [/tomate|pur[eé]/i,'🍅'],[/\bsal\b|condimento|pimienta/i,'🧂'],[/lavandina|detergente|limpiador|desinfect|suavizante|jab[oó]n en polvo/i,'🧴'],[/shampoo|acondicion|jab[oó]n|desodorante|crema de/i,'🧴'],[/pasta dental|cepillo/i,'🪥'],[/papel|servillet|rollo/i,'🧻'],[/pañal/i,'🍼'],
  [/reloj/i,'⌚'],[/gorra|gorro|sombrero/i,'🧢'],[/lente|anteojo/i,'🕶️'],[/anillo/i,'💍'],[/cadena|collar|dije|pulsera|esclava|aro/i,'📿'],[/billetera|cintur[oó]n|mochila|bolso/i,'👜'],[/vaso|taza|jarra|plato|olla|sart[eé]n|cubierto|bowl/i,'🍽️'],[/termo/i,'🧉'],[/vela|aroma|difusor/i,'🕯️'],
- [/cigarr|tabaco/i,'🚬'],[/pila|cargador|cable|auricular/i,'🔌'],[/helado/i,'🍦'],[/carb[oó]n|le[ñn]a/i,'🔥']];
+ [/cigarr|tabaco/i,'🚬'],[/\bpilas?\b|cargador|cable|auricular/i,'🔌'],[/helado/i,'🍦'],[/carb[oó]n|le[ñn]a/i,'🔥']];
 const PV_COL=['#fde8d7','#e3f0fb','#e6f5e9','#fbe7ef','#efe9fb','#fff4d6','#e0f4f4','#f6ece2'];
 function pvIcons(root){(root||document).querySelectorAll('.pt-ni').forEach(el=>{if(el.dataset.vbi)return;el.dataset.vbi='1';if(!/🛒/.test(el.textContent))return;
  const b=el.closest('button,.pt-b');const nm=((b&&b.querySelector('b'))||{}).textContent||'';const hit=PV_IC.find(x=>x[0].test(nm));
@@ -17622,7 +17622,10 @@ function cartImgs(){if(typeof pos==='undefined'||!pos.lines)return;const L=docum
  L.forEach((el,i)=>{const l=pos.lines[i];const row=el.querySelector('.row');if(!l||!row||row.querySelector('.cl-img'))return;
   const p=typeof prod==='function'?prod(l.pid):null;let n;
   if(p&&p.img){n=document.createElement('img');n.src=p.img;n.alt='';n.loading='lazy';n.decoding='async';}
-  else{n=document.createElement('span');n.setAttribute('aria-hidden','true');n.textContent=String(l.name||'?').trim().charAt(0).toUpperCase()||'?';}
+  else{n=document.createElement('span');n.setAttribute('aria-hidden','true');const nm=String(l.name||'');
+   /* sin foto: el mismo ícono y color suave que usa la grilla de Vender (si el sistema lo trae), si no la inicial */
+   const hit=typeof PV_IC!=='undefined'?PV_IC.find(x=>x[0].test(nm)):null;n.textContent=hit?hit[1]:(nm.trim().charAt(0).toUpperCase()||'?');
+   if(typeof PV_COL!=='undefined'){let h=0;for(const ch of nm)h=(h*31+ch.charCodeAt(0))>>>0;n.style.background=PV_COL[h%PV_COL.length];n.style.color='#5a4a3a';}}
   n.className='cl-img';row.insertBefore(n,row.firstChild);});}
 if(typeof posCart==='function'){const _pc=posCart;posCart=function(){const r=_pc.apply(this,arguments);try{cartImgs();}catch(e){}return r;};}
 

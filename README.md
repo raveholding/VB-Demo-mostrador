@@ -63,3 +63,7 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 ## V27.59 · Fotos en el ticket y Apariencia (01/12/2026)
 - En Vender, cada línea del ticket muestra la foto del producto (o su inicial si todavía no tiene foto).
 - Configuración → Apariencia: Claro / Oscuro / Sistema con interruptores y «Tamaño de letra» Pequeña / Mediana / Grande (se guarda en cada equipo).
+
+## V27.60 · Demos iguales (01/12/2026)
+- Vender ya tenía «⚡ Más vendidos» y tarjetas con foto; ahora las demás demos quedaron iguales.
+- El ticket usa el mismo ícono del producto cuando no tiene foto.
