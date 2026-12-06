@@ -67,3 +67,10 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 ## V27.60 · Demos iguales (01/12/2026)
 - Vender ya tenía «⚡ Más vendidos» y tarjetas con foto; ahora las demás demos quedaron iguales.
 - El ticket usa el mismo ícono del producto cuando no tiene foto.
+
+## V27.64 · estética final de Vincular Business, planes de la web y elegir el rubro (06/12/2026)
+- Diseño negro y naranja como el Punto de Venta gratis; Configuración con secciones a la izquierda y filas con interruptores.
+- **Funciones que se prenden y apagan** (Configuración → Funciones): cobros digitales, recargos y descuentos por medio de pago, fiado y cuenta corriente, ticket en espera, precios, verificador y huella.
+- **Planes Base · Crecer · Pro · Total** (como la web). Launch pad, Centro inteligente, Estudio de diseño, Cartelera TV, Notificaciones push y Finanzas sólo en Pro y Total; Portero y seguridad opcional desde Pro; asistente de voz e IA sólo en Total. «Módulos» muestra una vista previa de cada plan.
+- **Al entrar se elige el rubro** y la demo se arma con sus productos y ejemplos («Cambiar rubro» en el ingreso y en Configuración → Negocio).
+- Se arma con `sh tools/demos/armar-demos.sh <salida>` en AlmacenRAVE.
