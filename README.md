@@ -85,3 +85,6 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 - **Para entrar al sistema:** doble clic en el logo de la web o «Acceso del equipo»; lo indica una franja chica abajo en la web (se puede cerrar). Sin claves: se elige el usuario.
 - **Sin Centro Inteligente** en la demo (es del plan Pro y Total). «Menú y web» con Menú público y Legal.
 - Se aplica sobre el `index.html` publicado con `python3 tools/vb_v2.py index.html` (kit en `tools/vb2_kit.js`, armado desde la fuente de AlmacenRAVE).
+
+## V27.76 · misma estética que Almacén RAVE (19/12/2026)
+- Rearmada desde la fuente única de AlmacenRAVE (`sh tools/demos/armar-demos.sh` en AlmacenRAVE): barra lateral oscura también en tema claro, listas nuevas, Vender con cantidad, Periféricos, acceso por doble clic en el logo y sin Centro Inteligente, todo ya incluido en la compilación (no hace falta `tools/vb_v2.py`).
