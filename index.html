@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Mostrador Demo · Demo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23242220'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23c9963e' font-family='Georgia,serif' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
-<script>window.RAVE_BUILD={"ver": "2026-12-29 18:19 UTC", "variant": "demo", "db": "vb-demo-vb-demo-mostrador-v2", "publicUrl": "https://raveholding.github.io/VB-Demo-mostrador/", "profile": "kini", "capas": []};window.RAVE_CLOUD={"url": "", "key": "", "slug": ""};(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */
+<script>window.RAVE_BUILD={"ver": "2026-12-29 22:47 UTC", "variant": "demo", "db": "vb-demo-vb-demo-mostrador-v2", "publicUrl": "https://raveholding.github.io/VB-Demo-mostrador/", "profile": "kini", "capas": []};window.RAVE_CLOUD={"url": "", "key": "", "slug": ""};(function(){/* V27.6 · Cada demo guarda lo suyo: todas comparten raveholding.github.io y sin esto se mezclan datos entre demos (y con un sistema real abierto en el mismo navegador). */var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.__vbNS)return;var ns=window.__vbNS=B.db+'|';try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,P=function(st,x){x=String(x);return st===window.localStorage&&x.indexOf(ns)!==0?ns+x:x};S.getItem=function(x){return g.call(this,P(this,x))};S.setItem=function(x,v){return s.call(this,P(this,x),v)};S.removeItem=function(x){return r.call(this,P(this,x))};}catch(e){}try{var I=window.indexedDB,o=I.open.bind(I),d=I.deleteDatabase.bind(I),N=function(n){n=String(n);return n===B.db||n.indexOf(ns)===0?n:ns+n};I.open=function(n,v){return v===undefined?o(N(n)):o(N(n),v)};I.deleteDatabase=function(n){return d(N(n))};}catch(e){}try{var BC=window.BroadcastChannel;if(BC){var W=function(n){return new BC(ns+n)};W.prototype=BC.prototype;window.BroadcastChannel=W;}}catch(e){}})();(function(){/* V27.6 · Reiniciar demo: borra SÓLO lo de esta demo (sus datos del navegador, su base y la de tarjetas) y recarga con los ejemplos frescos, fechados hoy. */
 var B=window.RAVE_BUILD;if(!B||B.variant!=='demo'||window.vbDemoReset)return;var ns=B.db+'|';
 window.vbDemoReset=function(sinPreguntar){
  var go=function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ns)===0)ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
@@ -6091,7 +6091,7 @@ const FID_DEF={
  game:{on:false,mode:'ruleta',min:500000,
   prizes:[{id:'pz1',label:'+1 sello',kind:'stamps',v:1,w:30},{id:'pz2',label:'$ 500 al monedero',kind:'wallet',v:50000,w:15},{id:'pz3',label:'10 % en tu próxima compra',kind:'coupon',v:10,w:15},{id:'pz4',label:'+2 sellos',kind:'stamps',v:2,w:10},{id:'pz5',label:'Seguí participando',kind:'none',v:0,w:30}],
   trivia:[{q:'¿Cuántos sellos necesitás para tu premio?',o:['5','La meta del Club','Ninguno'],ok:1},{q:'¿Con qué podés pagar en el local además de efectivo?',o:['Sólo efectivo','Con el saldo de tu monedero','Con fichas'],ok:1}]}};
-const fidCfg=()=>{const c=(S.cfg&&S.cfg.fid)||{};const o={};for(const k in FID_DEF)o[k]=Object.assign({},FID_DEF[k],c[k]||{});return o;};
+const fidCfg=()=>{const c=(S.cfg&&S.cfg.fid)||{};const o={};for(const k in FID_DEF)o[k]=Object.assign({},FID_DEF[k],c[k]||{});if(window.VB_CLUB_PLUS&&!window.VB_CLUB_PLUS())for(const k in o)o[k].on=false;return o;};
 function fidSet(k,v){S.cfg.fid=S.cfg.fid||{};S.cfg.fid[k]=Object.assign({},(S.cfg.fid[k]||{}),v);}
 /* el aviso de la migración sólo aparece si el servidor REALMENTE rechazó algo de estas funciones (antes se mostraba siempre) */
 const FID_COLS=['fidmov','giftmov','gift','juego','devol','merma','presup'];
@@ -12783,21 +12783,25 @@ const GI_EXIST=[
  {t:'Venta mayorista por presentaciones, listas y acuerdos',plan:'mayorista',on:()=>!!(S.cfg.wholesale&&S.cfg.wholesale.on),scr:'config'},
  {t:'Reparto, despacho y rendición',plan:'mayorista',on:()=>typeof repCfg==='function'&&!!repCfg().on,scr:'reparto'},
  {t:'Recursos Humanos',plan:'mayorista',on:()=>typeof hrOn==='function'&&hrOn(),scr:'rrhh'},
- {t:'Finanzas',plan:'total',on:()=>typeof finOn==='function'&&finOn(),scr:'finanzas'},
+ {t:'Finanzas',plan:'pro',on:()=>typeof finOn==='function'&&finOn(),scr:'finanzas'},
  {t:'Contabilidad de gestión',plan:'total',on:()=>typeof acOn==='function'&&acOn(),scr:'contable'},
  {t:'Atención al cliente (CRM omnicanal)',plan:'mayorista',on:()=>typeof crmCfg==='function'&&!!crmCfg().on,scr:'crm'},
- {t:'Notificaciones push',plan:'mayorista',on:()=>typeof pushOn==='function'&&pushOn(),scr:'push'}];
+ {t:'Turnos automáticos por WhatsApp',plan:'pro',on:()=>typeof twOn==='function'&&twOn(),scr:'crm'},
+ {t:'Notificaciones push',plan:'pro',on:()=>typeof pushOn==='function'&&pushOn(),scr:'push'}];
 /* lo que sigue en la hoja de ruta (prompt V26.76, etapas C y D): se muestra para la venta, rotulado «en construcción» */
 const GI_NEXT=[['Circuito pedido → armado → remito → factura → recibo','mayorista'],['Preventa (app del preventista)','mayorista'],['GPS del equipo en tiempo real','mayorista'],['Stock por sucursal y depósito','mayorista'],['Toma de inventario con el celular','mayorista'],['Acopio','mayorista'],['Precios por escala de volumen','mayorista'],['Bot de pedidos por WhatsApp','total'],['Portal B2B del cliente mayorista','total']];
-const GI_PLANS={esencial:{t:'VB Esencial',d:'Comercio chico: vender, caja, ARCA, stock, precios y etiquetas, Club.'},mayorista:{t:'VB Mayorista',d:'Esencial + mayorista, reparto, personal y vales, Club completo y Atención al cliente; preventa y depósitos al terminar la etapa C.'},total:{t:'VB Total',d:'Todo: además finanzas, contabilidad y bots.'}};
-const GI_PORD=['esencial','mayorista','total'];
+/* V29.41 · planes confirmados por el dueño el 29/12/2026, iguales a la web (las claves internas no cambian) */
+const GI_PLANS={esencial:{t:'VB Base',d:'Vender, caja y su control, stock, compras, clientes con sellos y cupones, fiado, ARCA, informes y calendario.'},mayorista:{t:'VB Crecer',d:'Base + 1 módulo a elección (Club completo, equipo, logística, tienda online o tu rubro), listas de precios, costos en dólares, producción y toma de inventario.'},pro:{t:'VB Pro',d:'Base + 3 módulos a elección, Finanzas con cartera de cheques, estudio de diseño, cartelera TV y turnos automáticos por WhatsApp.'},total:{t:'VB Total',d:'Todo el sistema: además asistente de voz e IA, contabilidad completa y bots, con prioridad en soporte.'}};
+const GI_PORD=['esencial','mayorista','pro','total'];
 function giCfg(){const c=S.cfg.mods||(S.cfg.mods={});return c;}
 const giPlan=()=>GI_PORD.includes(S.cfg.plan)?S.cfg.plan:'total';
 const giInPlan=pl=>GI_PORD.indexOf(pl||'esencial')<=GI_PORD.indexOf(giPlan());
 const giMod=k=>GI_MODS.find(m=>m.k===k);
 const VB_MODS=[];
 /* V29.40 · en las demos (sin tocar la vista previa de planes) lo nuevo se puede probar aunque venga con un plan más alto; Módulos lo aclara */
-const vbLibre=k=>{const D=window.RAVE_DEMO;return !!(D&&D.fijo&&!D.cli&&!IS_CLIENT&&VB_MODS.includes(k)&&S.cfg.plan===D.plan);};
+const VB_LIBRES=['contable','turnos_wa'];
+/* también en el sistema de un cliente que ya los tiene: un cambio de planes no le quita nada */
+const vbLibre=k=>{const D=window.RAVE_DEMO;return !!(D&&D.fijo&&(D.cli||(!IS_CLIENT&&S.cfg.plan===D.plan))&&(VB_MODS.includes(k)||VB_LIBRES.includes(k)));};
 const giModOk=m=>giInPlan(m.plan)||vbLibre(m.k);
 const giOn=k=>{const m=giMod(k);return !!(m&&giCfg()[k]&&giModOk(m));};
 /* V29.39 · interruptor para una función: aparece en Módulos y arranca prendida (si el comercio nunca la tocó). Devuelve cómo saber si está
@@ -12805,6 +12809,10 @@ const giOn=k=>{const m=giMod(k);return !!(m&&giCfg()[k]&&giModOk(m));};
 function vbMod(k,t,d,o){o=o||{};if(!GI_MODS.some(m=>m.k===k)){GI_MODS.push(Object.assign({k,t,d,plan:o.plan||'esencial'},o.scr?{scr:o.scr}:{},o.dep?{dep:o.dep}:{}));VB_MODS.push(k);}
  return()=>{try{if(!S||!S.cfg)return true;const v=giCfg()[k];return v===undefined?giModOk(giMod(k)):giOn(k);}catch(e){return true;}};}
 const vbModIni=()=>{const c=giCfg();VB_MODS.forEach(k=>{if(c[k]===undefined)c[k]=1;});};
+/* Base lleva sellos y cupones; lo demás del Club viene desde Crecer. Apagado no borra saldos: vuelven al prenderlo. */
+const vbClubPlus=typeof fidCfg==='function'?vbMod('club_plus','Club completo','Niveles, cumpleaños, cashback, ruleta y trivia, monedero y gift cards.',{plan:'mayorista',scr:'fidplus'}):()=>true;
+window.VB_CLUB_PLUS=vbClubPlus;
+if(typeof fidCfg==='function')['monedero','fidplus'].forEach(k=>{const s=SCREENS[k];if(!s)return;const o=s.show;s.show=function(){return vbClubPlus()&&(!o||o.apply(this,arguments));};});
 const giAdm=()=>!!user&&user.role==='admin';
 function giSetMod(k,on){const m=giMod(k);if(!m)return'Módulo inexistente.';if(!giAdm())return'Sólo el administrador activa o desactiva módulos.';vbModIni();
  if(on&&!giModOk(m))return'«'+m.t+'» no está incluido en el plan '+GI_PLANS[giPlan()].t+'.';
@@ -13776,7 +13784,7 @@ SCREENS.acopios.show=()=>giOn('stockpile');NAV.push(['acopios','Operación']);
 
 GI_MODS.push(
  {k:'depots',t:'Stock por sucursal y depósito',d:'Stock separado por depósito, transferencias con remito interno y mercadería en tránsito, mínimos y sugerencia de reposición.',plan:'mayorista',scr:'depositos'},
- {k:'count',t:'Toma de inventario con el celular',d:'Conteo a ciegas por sector con escáner o cámara, varios contadores, segundo conteo de diferencias y ajuste único auditado con valorización.',plan:'esencial',scr:'inventariof'});
+ {k:'count',t:'Toma de inventario con el celular',d:'Conteo a ciegas por sector con escáner o cámara, varios contadores, segundo conteo de diferencias y ajuste único auditado con valorización.',plan:'mayorista',scr:'inventariof'});
 Object.assign(PERMS,{depots:'Stock por depósito y transferencias',count:'Toma de inventario: contar y (con supervisor) ajustar'});
 
 /* ---------- Depósitos ---------- */
@@ -17075,12 +17083,7 @@ const g=window;
 
 /* ---------- 2 · planes ---------- */
 try{
- GI_PLANS.esencial={t:'VB Base',d:'Vender, caja y cierres, stock, precios y etiquetas, clientes y Club.'};
- GI_PLANS.mayorista={t:'VB Crecer',d:'Base + venta mayorista, cuenta corriente, personal, Atención al cliente y más módulos.'};
- GI_PLANS.pro={t:'VB Pro',d:'Crecer + Estudio de diseño y Cartelera TV, Finanzas y Contabilidad.'};
- GI_PLANS.total={t:'VB Total',d:'Todo el sistema: además asistente de voz e IA, bots y contabilidad completa, con prioridad en soporte.'};
  if(!GI_PORD.includes('pro'))GI_PORD.splice(GI_PORD.indexOf('total'),0,'pro');
- GI_EXIST.forEach(x=>{if(/^Finanzas|^Contabilidad|^Notificaciones push/.test(x.t))x.plan='pro';});
 }catch(e){}
 const enPlan=p=>{try{return giInPlan(p);}catch(e){return true;}};
 /* V27.86: sin Launch pad en las demos (p5p también lo saca del menú, Resumen y buscador) */
@@ -17098,7 +17101,8 @@ const EXTRA=(D&&Array.isArray(D.extras))?D.extras:[];
 /* dibujo del producto cuando no tiene foto (sólo en las demos, no se guarda nada) */
 const EMO=[[/milanesa|bife|lomo |entra[nñ]a|asado|vac[ií]o|costilla/,'🥩'],[/pollo/,'🍗'],[/salm[oó]n|pescado|merluza/,'🐟'],[/hamburgues/,'🍔'],[/pizza|muzzarella|fugazz/,'🍕'],[/empanad/,'🥟'],[/risotto/,'🍚'],[/sorrentin|raviol|[nñ]oqui|tallarin|lasa[nñ]a/,'🍝'],[/ensalada/,'🥗'],[/limonada/,'🍋'],[/torta|cheesecake|tarta/,'🍰'],[/helado/,'🍨'],[/yerba|\bmate\b/,'🧉'],[/az[uú]car/,'🍬'],[/fideo/,'🍝'],[/arroz/,'🍚'],[/harina/,'🌾'],[/aceite/,'🫒'],[/tomate/,'🍅'],[/caf[eé]/,'☕'],[/leche|yogur/,'🥛'],[/manteca/,'🧈'],[/queso/,'🧀'],[/jam[oó]n|salame|mortadela/,'🥓'],[/pan /,'🍞'],[/^sal |sal fina/,'🧂'],[/huevo/,'🥚'],[/agua|soda/,'💧'],[/cervez/,'🍺'],[/vino|fernet|aperit/,'🍷'],[/gaseosa|cola|energ/,'🥤'],[/jugo/,'🧃'],[/papas/,'🍟'],[/man[ií]/,'🥜'],[/galletit/,'🍪'],[/alfajor|chocolat/,'🍫'],[/caramel|chicle|golosin/,'🍬'],[/shampoo|jab[oó]n/,'🧼'],[/lavandina|detergente|desodorante|limpi/,'🧴'],[/papel|servillet/,'🧻'],[/pasta dental/,'🪥'],[/pila/,'🔋']];
 window.vbEmo=p=>{const n=String(p&&p.name||'').toLowerCase()+' ';const x=EMO.find(e=>e[0].test(n));return x?x[1]:'';};
-const proOk=k=>(enPlan('pro')||EXTRA.includes(k))&&(k!=='seguridad'||porteroOn());
+const plDe=k=>k==='contable'?'total':'pro',conta=()=>typeof vbLibre==='function'&&vbLibre('contable')&&enPlan('pro');
+const proOk=k=>(enPlan(plDe(k))||EXTRA.includes(k)||(k==='contable'&&conta()))&&(k!=='seguridad'||porteroOn());
 /* se guarda el «show» propio de cada pantalla antes de que el molde del rubro (lista de pantallas de la demo) lo envuelva:
    los módulos Pro dependen del plan, no del molde */
 const ORIG={};
@@ -17146,8 +17150,8 @@ function proCard(){const p=enPlan('pro');const wa=t=>'https://wa.me/549387448413
  return`<div id="vbf-pro"><div class="row" style="align-items:center;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #222225"><h4 class="sp" style="margin:0;font-size:1.05rem">Módulos de los planes Pro y Total</h4><span class="tag ${p?'ok':''}">${p?'incluidos en tu plan':'🔒 desde VB Pro'}</span></div>
  <p class="sm mut">${p?'Están disponibles en este plan. '+(SCREENS.seguridad?'Portero y seguridad es opcional: se prende sólo si tu negocio lo necesita.':'Portero y seguridad se contrata aparte.')+'':'Tu plan es '+esc(GI_PLANS[giPlan()].t)+'. Estos módulos vienen con VB Pro y VB Total. En la demo podés verlos con la vista previa.'}</p>
  <div class="vbf-rows">${PRO.filter(x=>SCREENS[x[0]]).map(([k,t,d,ic])=>{const ok=proOk(k);const opt=k==='seguridad';
-  if(!p&&ok)return`<div class="vbf-row"><span class="vbf-ic" aria-hidden="true">${ic}</span><div class="vbf-rt"><b>${esc(t)}</b> <span class="tag">viene con VB Pro</span><span>${esc(d)} En esta demo está prendido para que lo pruebes.</span></div><button class="btn sm" data-act="nav" data-id="${k}">Abrir</button></div>`;
-  return`<div class="vbf-row${p?'':' lock'}"><span class="vbf-ic" aria-hidden="true">${ic}</span><div class="vbf-rt"><b>${esc(t)}</b><span>${esc(d)}</span></div>${p?(opt?sw(porteroOn(),`data-act="vbfPortero" aria-label="Portero y seguridad"`):'')+(ok?`<button class="btn sm" data-act="nav" data-id="${k}">Abrir</button>`:''):`<a class="btn sm" target="_blank" rel="noopener" href="${wa(t)}">Pedir información</a>`}</div>`;}).join('')}</div>
+  if(!enPlan(plDe(k))&&ok)return`<div class="vbf-row"><span class="vbf-ic" aria-hidden="true">${ic}</span><div class="vbf-rt"><b>${esc(t)}</b> <span class="tag">viene con ${esc(GI_PLANS[plDe(k)].t)}</span><span>${esc(d)} En esta demo está prendido para que lo pruebes.</span></div><button class="btn sm" data-act="nav" data-id="${k}">Abrir</button></div>`;
+  const e=enPlan(plDe(k));return`<div class="vbf-row${e?'':' lock'}"><span class="vbf-ic" aria-hidden="true">${ic}</span><div class="vbf-rt"><b>${esc(t)}</b><span>${esc(d)}${p&&!e?' Viene con VB Total.':''}</span></div>${e?(opt?sw(porteroOn(),`data-act="vbfPortero" aria-label="Portero y seguridad"`):'')+(ok?`<button class="btn sm" data-act="nav" data-id="${k}">Abrir</button>`:''):`<a class="btn sm" target="_blank" rel="noopener" href="${wa(t)}">Pedir información</a>`}</div>`;}).join('')}</div>
  ${!p&&!IS_CLIENT?'<div class="row" style="margin-top:.9rem"><button class="btn gold" data-act="vbfVerPro">Ver la demo con el plan Pro</button></div>':''}</div>`;}
 /* el texto del modelo de negocio dice el plan del molde: se muestra el plan real */
 const planTxt=h=>h.replace(/Plan VB (?:Base|Crecer|Pro|Total)\./g,()=>'Plan '+GI_PLANS[giPlan()].t+'.');
@@ -20967,7 +20971,8 @@ return{paso,falla,fundir,libres,clave,reloj,hm,dl};})();
    Clientes: APAGADO hasta que el administrador lo encienda. Demos: encendido. */
 const TW_DEF={ant:60,dias:14,max:2,canc:120,conf:'conf',fer:true,cerr:'',svcs:'Turno, 30'};
 const twC=()=>Object.assign({},TW_DEF,(S.cfg&&S.cfg.tw)||{});
-const twOn=()=>{const c=(S.cfg&&S.cfg.tw)||{};return c.on===undefined?!IS_CLIENT&&!!twAg():!!c.on;};
+const twPlan=()=>{try{return giInPlan('pro')||vbLibre('turnos_wa');}catch(e){return true;}};
+const twOn=()=>{const c=(S.cfg&&S.cfg.tw)||{};if(!twPlan())return false;return c.on===undefined?!IS_CLIENT&&!!twAg():!!c.on;};
 const twSal=()=>{try{return typeof cl!=='undefined'&&cl.comercio&&cl.comercio.id||S.tenant.name;}catch(e){return'vb';}};
 const twK=tel=>TWN.clave(tel,twSal());
 const twHoy=()=>TWN.reloj(now()).day;
@@ -21071,7 +21076,7 @@ function twHTML(){const on=twOn(),c=twC(),A0=twAg(),L=twS().log,m=now()-30*864e5
   <div><label for="tw-conf">El turno queda</label><select id="tw-conf"><option value="conf" ${c.conf==='conf'?'selected':''}>Confirmado al instante</option><option value="pend" ${c.conf==='pend'?'selected':''}>A confirmar por el equipo</option></select></div><div><label for="tw-cerr">Días cerrados</label><input id="tw-cerr" maxlength="300" value="${esc(c.cerr)}" placeholder="Ej.: 15/2, 16/2, 24/12"></div></div>
   ${A0===TW_AG.gral?`<label for="tw-svcs">Motivos de turno (uno por renglón: nombre, minutos)</label><textarea id="tw-svcs" rows="3" maxlength="600">${esc(c.svcs)}</textarea>`:''}
   <label class="chk"><input type="checkbox" id="tw-fer" ${c.fer?'checked':''}> <span>No dar turnos en feriados nacionales de fecha fija</span></label><button class="btn gold" data-act="twSave">Guardar</button></div>`:''}</div></div>`;}
-A.twToggle=()=>{if(!isAdm())return toast('Sólo el administrador',1);const v=!twOn();S.cfg.tw=Object.assign({},S.cfg.tw,{on:v});audit('TURNOS_WHATSAPP',v?'encendido':'apagado');save();twPublicar();crmPaint();toast(v?'Turnos por WhatsApp encendido':'Turnos por WhatsApp apagado');};
+A.twToggle=()=>{if(!isAdm())return toast('Sólo el administrador',1);if(!twPlan())return toast('Turnos por WhatsApp viene con VB Pro.',1);const v=!twOn();S.cfg.tw=Object.assign({},S.cfg.tw,{on:v});audit('TURNOS_WHATSAPP',v?'encendido':'apagado');save();twPublicar();crmPaint();toast(v?'Turnos por WhatsApp encendido':'Turnos por WhatsApp apagado');};
 A.twSave=()=>{if(!isAdm())return toast('Sólo el administrador',1);const n=(id,a,b)=>{const v=Math.round(+val(id));return Number.isFinite(v)&&val(id)!==''&&v>=a&&v<=b?v:null;};const o={ant:n('tw-ant',0,2880),dias:n('tw-dias',1,60),canc:n('tw-canc',0,2880),max:n('tw-max',1,10)};
  if(Object.values(o).some(v=>v===null))return toast('Revisá los números de los ajustes.',1);o.conf=val('tw-conf')==='pend'?'pend':'conf';o.cerr=val('tw-cerr').replace(/[^\d/,; ]/g,'');const malo=o.cerr.split(/[\s,;]+/).filter(Boolean).find(d=>{const m=/^(\d{1,2})\/(\d{1,2})(\/\d{4})?$/.exec(d);return!m||+m[1]<1||+m[1]>31||+m[2]<1||+m[2]>12;});if(malo)return toast('No entiendo el día cerrado «'+malo+'». Escribilo así: 24/12.',1);
  o.fer=!!$('#tw-fer').checked;if($('#tw-svcs'))o.svcs=val('tw-svcs').replace(/[<>{}]/g,'').slice(0,600);S.cfg.tw=Object.assign({},S.cfg.tw,o);audit('TURNOS_WHATSAPP','ajustes');save();twPublicar();crmPaint();toast('Ajustes guardados');};
@@ -21288,73 +21293,6 @@ reg1('precio.grupo','Subir o bajar todo un grupo','subí 5 por ciento las gaseos
  return R(L.length+' artículos de '+g.n+', '+(n>0?'+':'')+n.toLocaleString('es-AR')+' %. Todavía no cambié nada.\nMirá los precios y tocá «Aplicar».');});
 const ORD=['precio.grupo','rep.cobrar','rep.donde','rep.armar'];
 const _i=assistInterpret;assistInterpret=function(raw){if(asisOn()&&(!AS.pending||AS.pending.type==='confirm'))for(const id of ORD){const a=ACTIONS.get(id),m=a&&a.match(raw);if(m)return{act:a,params:m,text:raw};}return _i.apply(this,arguments);};})();
-
-/* ===== V29.35 · Listas de precios por grupo de clientes (revendedores, empleados, bares…) =====
-   Una lista tiene una regla general (descuento, recargo o costo + ganancia) y excepciones por rubro o producto. Se le asigna a cada cliente
-   (c.lista) y Vender, pedidos y presupuestos usan ese precio al elegirlo. Orden: acuerdo propio del cliente → lista → precio por cantidad.
-   Si por cantidad le conviene más, paga ese. El precio mínimo del producto y su permiso siguen igual.
-   Se guarda en S.cfg.listas (documento «cfg», que ya sincroniza): sin SQL nuevo. */
-(function(){
-if(typeof priceResolve!=='function'||typeof reg!=='function'||window.LST)return;
-const lsOn=typeof vbMod==='function'?vbMod('listas','Listas de precios por grupo de clientes','Un precio distinto para revendedores, empleados o bares: al elegir el cliente en Vender se pone solo.',{plan:'mayorista',scr:'listas'}):()=>true;
-const L=()=>Array.isArray(S.cfg.listas)?S.cfg.listas:(S.cfg.listas=[]),byId=id=>L().find(l=>l.id===id)||null,deCli=c=>{const l=c&&c.lista&&lsOn()?byId(c.lista):null;return l&&l.on!==false?l:null;};
-const RD=[[0,'Sin redondear'],[1000,'A $ 10'],[5000,'A $ 50'],[10000,'A $ 100']],TIPO={desc:'Descuento %',rec:'Recargo %',costo:'Costo + ganancia %',fijo:'Precio fijo $'};
-const txt=r=>r.k==='fijo'?money(r.v):r.k==='desc'?'−'+numAR(r.v,2)+' %':r.k==='rec'?'+'+numAR(r.v,2)+' %':'costo + '+numAR(r.v,2)+' %';
-/* precio de un producto en una lista; 0 = no se aplica (queda el normal) */
-function precio(l,p){const X=l.ex||[],r=X.find(e=>e.t==='p'&&e.id===p.id)||X.find(e=>e.t==='r'&&e.id===p.rubro)||(l.v>0||l.k==='costo'?{k:l.k,v:l.v}:null);if(!r)return 0;
- if(r.k==='fijo')return r.v;let x=r.k==='desc'?p.price*(1-r.v/100):r.k==='rec'?p.price*(1+r.v/100):p.cost>0?p.cost*(1+r.v/100):0;if(!(x>0))return 0;const d=l.rd||0;x=d?Math.round(x/d)*d:Math.round(x);return Math.max(1,x);}
-const sube=(l,p)=>{const X=l.ex||[],r=X.find(e=>e.t==='p'&&e.id===p.id)||X.find(e=>e.t==='r'&&e.id===p.rubro)||l;return r.k!=='desc';};
-const _r=priceResolve;priceResolve=function(p,qty,ctx){const R=_r.apply(this,arguments);if(R.rule==='ACU'||!p||p.id==='p_envio'||!wsOn())return R;const l=deCli(ctx&&ctx.cust);if(!l)return R;const x=precio(l,p);if(!x)return R;
- const hoyTot=R.amt!==undefined&&R.tr?R.amt:Math.round(R.price*qty),lisTot=Math.round(x*qty);if(R.tr?lisTot>=hoyTot:(x===p.price||(x>p.price&&!sube(l,p))))return R;
- delete R.tr;delete R.amt;R.price=x;R.rule='ACU';R.list=l.name;R.lista=l.id;R.missing='';R.why='Lista «'+l.name+'» · normal '+money(p.price);R.below=!!(p.floor>0&&x<p.floor);return R;};
-/* carrito: qué lista tiene el cliente */
-if(typeof wsCartBar==='function'){const _b=wsCartBar;wsCartBar=function(){const h=_b.apply(this,arguments),l=deCli(custById(pos.cust));return l&&h?h.replace('</b><button','</b><span class="tag ok">Lista '+esc(l.name)+'</span><button'):h;};}
-if(typeof wsLineInfo==='function'){const _i=wsLineInfo;wsLineInfo=function(l){const h=_i.apply(this,arguments);return l.rule==='ACU'&&/^Lista «/.test(l.why||'')?h.replace('<b>Acuerdo</b> · Lista ','<b>Lista</b> '):h;};}
-/* ficha del cliente */
-{const _c=wsCustCard;wsCustCard=function(c){const h=_c.apply(this,arguments);if(!c||!wsOn()||!lsOn()||!L().length)return h;return h+`<label for="wc-ls">Lista de precios</label><select id="wc-ls" ${can('price_lists')?'':'disabled'}><option value="">Precio normal</option>${L().map(l=>`<option value="${esc(l.id)}" ${c.lista===l.id?'selected':''}>${esc(l.name)}${l.on===false?' (apagada)':''}</option>`).join('')}</select>`;};
- const _s=wsCustSave;wsCustSave=function(c,w){const e=_s.apply(this,arguments);if(e)return e;const x=$('#wc-ls',w);if(x&&!x.disabled&&(c.lista||'')!==x.value)asigna(c,x.value);return e;};}
-function asigna(c,id){const a=byId(c.lista),b=byId(id);c.lista=id||'';audit('LISTA_CLIENTE',custFull(c)+' · '+(a?a.name:'precio normal')+' → '+(b?b.name:'precio normal'));}
-const gente=l=>S.customers.filter(c=>c.lista===l.id&&!c.elim&&c.status!=='baja');
-/* pantalla */
-const V={q:'',sel:''};
-reg('listas','Listas de precios','tag','price_lists',()=>{const l=V.sel&&byId(V.sel);if(l)return detalle(l);V.sel='';
- return`<div class="row" style="flex-wrap:wrap;gap:.6rem"><h1 class="sp">Listas de precios</h1><button class="btn gold" data-act="lsNueva">+ Nueva lista</button></div><p class="mut">Un precio distinto para cada grupo de clientes. Al elegir el cliente en Vender, su precio se pone solo.</p>
- ${L().length?`<div class="ls-g">${L().map(l=>{const n=gente(l).length;return`<div class="card ls-c${l.on===false?' off':''}"><div class="row"><h3 class="sp">${esc(l.name)}</h3>${l.on===false?'<span class="tag">Apagada</span>':'<span class="tag ok">En uso</span>'}</div><p><b>${l.v>0||l.k==='costo'?esc(TIPO[l.k].replace(' %',''))+' '+esc(txt(l)):'Sin regla general'}</b>${(l.ex||[]).length?' · '+l.ex.length+(l.ex.length===1?' excepción':' excepciones'):''}<br><span class="mut">${n?n+(n===1?' cliente':' clientes'):'Todavía sin clientes'}</span></p><div class="row" style="flex-wrap:wrap;gap:.4rem"><button class="btn sm gold" data-act="lsVer" data-id="${esc(l.id)}">Ver precios</button><button class="btn sm" data-act="lsGente" data-id="${esc(l.id)}">Clientes</button><button class="btn sm" data-act="lsEdita" data-id="${esc(l.id)}">Editar</button></div></div>`;}).join('')}</div>`:
- '<div class="card ls-0"><h3>Creá tu primera lista</h3><p class="mut">Por ejemplo: «Revendedores» con 10 % de descuento, «Empleados» a costo + 5 % o «Bares» con precio fijo en las cervezas.</p><button class="btn gold" data-act="lsNueva">+ Nueva lista</button></div>'}`;},()=>{const q=$('#ls-q');if(q)q.addEventListener('input',()=>{V.q=q.value;$('#ls-t').innerHTML=tabla(byId(V.sel));});},'Operación');
-const filas=l=>{const q=typeof invQueryParse==='function'?invQueryParse(V.q):null;return S.products.filter(p=>p.active&&!p.archived&&p.id!=='p_envio'&&p.price>0&&(!V.q.trim()||(q?prodMatch(p,q):p.name.toLowerCase().includes(V.q.toLowerCase()))));};
-function tabla(l){const F=filas(l),cv=can('view_cost');if(!F.length)return'<p class="mut">No encontré productos con eso.</p>';return`<div class="tw"><table data-nosort data-vbt-off><thead><tr><th>Producto</th><th class="r">Normal</th><th class="r">${esc(l.name)}</th><th class="r">Diferencia</th>${cv?'<th class="r">Ganancia</th>':''}</tr></thead><tbody>${F.slice(0,100).map(p=>{const x=precio(l,p)||p.price,d=Math.round((x-p.price)/p.price*1000)/10,g=x-(p.cost||0);return`<tr><td>${esc(pfull(p))}${p.floor>0&&x<p.floor?' <span class="tag warn">bajo el mínimo</span>':''}</td><td class="r mut">${money(p.price)}</td><td class="r"><b>${money(x)}</b></td><td class="r">${d?(d>0?'+':'')+numAR(d,1)+' %':'—'}</td>${cv?`<td class="r">${p.cost>0?`<span class="${g<=0?'neg':''}">${money(Math.round(g))}</span>`:'<span class="mut">sin costo</span>'}</td>`:''}</tr>`;}).join('')}</tbody></table></div>${F.length>100?`<p class="sm mut">Se muestran 100 de ${numAR(F.length,0)}. Buscá para ver otros, o exportá la lista completa.</p>`:''}`;}
-const detalle=l=>{const mal=can('view_cost')?S.products.filter(p=>p.active&&!p.archived&&p.cost>0&&precio(l,p)&&precio(l,p)<=p.cost).length:0;return`<div class="row" style="flex-wrap:wrap;gap:.5rem"><button class="btn sm" data-act="lsVer" data-id="">← Listas</button><h1 class="sp">${esc(l.name)}</h1><button class="btn sm" data-act="lsImprime">🖨️ Imprimir</button>${can('impex')?expBar('lista_precios'):''}<button class="btn sm" data-act="lsEdita" data-id="${esc(l.id)}">Editar</button></div>${mal?`<p class="warnbox">${mal} ${mal===1?'producto queda':'productos quedan'} al costo o por debajo con esta lista.</p>`:''}<div class="card"><label for="ls-q">Buscar producto</label><input id="ls-q" type="search" autocomplete="off" value="${esc(V.q)}"><div id="ls-t" style="margin-top:.8rem">${tabla(l)}</div></div>`;};
-A.lsVer=el=>{V.sel=el.dataset.id;V.q='';rerender();};A.lsNueva=()=>edita(null);A.lsEdita=el=>edita(byId(el.dataset.id));
-EXPORTS.lista_precios={t:'Lista de precios que está abierta',perm:'impex',h:()=>['producto','codigo','rubro','precio_normal','precio_lista'],rows:()=>{const l=byId(V.sel);return l?filas(l).map(p=>[pfull(p),p.barcode||'',rubName(p.rubro),p.price/100,(precio(l,p)||p.price)/100]):[];}};
-A.lsImprime=()=>{const l=byId(V.sel);if(!l)return;const w=window.open('','_blank');if(!w)return toast('El navegador bloqueó la ventana: permití las ventanas emergentes.',1);const F=filas(l).sort((a,b)=>rubName(a.rubro).localeCompare(rubName(b.rubro),'es')||pfull(a).localeCompare(pfull(b),'es'));let r='';w.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Lista '+esc(l.name)+'</title><style>body{font:12px Arial;margin:14mm;color:#111}h1{font-size:18px;margin:0}table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right;white-space:nowrap}h2{font-size:13px;margin:14px 0 2px}@page{margin:0}</style><h1>'+esc(S.tenant.name)+' · Lista '+esc(l.name)+'</h1><p>Precios al '+dmy(dkey(now()))+'. Pueden cambiar sin aviso.</p><table>'+F.map(p=>{const n=rubName(p.rubro),h=n!==r?'<tr><th colspan="2"><h2>'+esc(n)+'</h2></th></tr>':'';r=n;return h+'<tr><td>'+esc(pfull(p))+'</td><td class="r"><b>'+money(precio(l,p)||p.price)+'</b></td></tr>';}).join('')+'</table>');w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(e){}},300);};
-/* alta y edición */
-function edita(l){if(!can('price_lists'))return toast('Tu rol no puede cambiar listas de precios.',1);const X=(l&&l.ex||[]).map(e=>Object.assign({},e)),op=(o,v)=>o.map(([k,t])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${esc(t)}</option>`).join(''),KS=['desc','rec','costo'];
- const w=modal(l?'Editar lista':'Nueva lista de precios',`<label for="le-n">Nombre</label><input id="le-n" maxlength="40" autocomplete="off" placeholder="Ej.: Revendedores" value="${esc(l?l.name:'')}">
- <h4>Regla general</h4><div class="grid g3"><div><label for="le-k">Tipo</label><select id="le-k">${op(KS.map(k=>[k,TIPO[k]]),l?l.k:'desc')}</select></div><div><label for="le-v">Porcentaje</label><input id="le-v" inputmode="decimal" autocomplete="off" placeholder="10" value="${l&&(l.v||l.k==='costo')?String(l.v).replace('.',','):''}"></div><div><label for="le-r">Redondeo</label><select id="le-r">${op(RD,l?l.rd||0:0)}</select></div></div><p class="sm mut" id="le-e"></p>
- <h4>Excepciones (opcional)</h4><p class="sm mut">Para un rubro o un producto que lleva otro precio.</p><div id="le-x"></div>
- <div class="ls-a"><div><label for="lx-w">Rubro o producto</label><input id="lx-w" list="lx-l" autocomplete="off" placeholder="Escribí el nombre"><datalist id="lx-l">${S.rubros.filter(r=>r.kind==='rubro').map(r=>`<option value="Rubro: ${esc(r.name)}">`).join('')}</datalist></div><div><label for="lx-k">Tipo</label><select id="lx-k">${op(Object.entries(TIPO),'desc')}</select></div><div><label for="lx-v">Valor</label><input id="lx-v" inputmode="decimal" autocomplete="off"></div><button type="button" class="btn" id="lx-ok">Agregar</button></div>
- ${l?`<label class="chk" style="margin-top:1rem"><input type="checkbox" id="le-on" ${l.on!==false?'checked':''}> Lista en uso</label><button type="button" class="btn sm red" id="le-del">Eliminar lista</button>`:''}`,
- {okText:'Guardar',wide:true,onOk:()=>{const n=val('le-n').replace(/[<>]/g,'').trim(),k=val('le-k'),v0=val('le-v').trim(),v=v0?parseNum(v0):0;if(n.length<2)return w._err('Escribí el nombre de la lista.'),false;if(L().some(x=>x!==l&&x.name.toLowerCase()===n.toLowerCase()))return w._err('Ya hay una lista con ese nombre.'),false;const e=mal(k,v,v0);if(e)return w._err(e),false;if($('#lx-w',w).value.trim()&&!suma())return false;if(!(v>0)&&k!=='costo'&&!X.length)return w._err('Poné el porcentaje general o al menos una excepción.'),false;
-  const d={name:n,k,v,rd:+val('le-r'),ex:X,upd:now()};if(l){Object.assign(l,d,{on:$('#le-on',w).checked});}else L().push(Object.assign({id:'ls'+uid().slice(-8),on:true,ts:now()},d));audit('LISTA_PRECIOS',(l?'cambió · ':'nueva · ')+n+' · '+txt({k,v})+' · '+X.length+' excepciones');save();toast(l?'Lista guardada':'Lista creada: ahora elegí los clientes');rerender();if(!l){const z=L()[L().length-1];setTimeout(()=>A.lsGente({dataset:{id:z.id}}),80);}}});
- const mal=(k,v,s)=>{if(s&&!(v>=0))return'Revisá el número.';if(k==='desc'&&v>=100)return'El descuento tiene que ser menor a 100 %.';if(k!=='fijo'&&v>1000)return'El porcentaje es demasiado alto.';return'';};
- const pinta=()=>{$('#le-x',w).innerHTML=X.length?`<ul class="ls-x">${X.map((e,i)=>`<li><span class="sp">${e.t==='r'?'Rubro: '+esc(rubName(e.id)):esc(pfull(prod(e.id)||{name:'(producto eliminado)'}))}</span><b>${esc(txt(e))}</b><button type="button" class="btn sm" data-x="${i}" aria-label="Quitar excepción">Quitar</button></li>`).join('')}</ul>`:'';};
- const ej=()=>{const v=parseNum(val('le-v')),k=val('le-k'),p=S.products.find(p=>p.active&&p.price>0&&p.cost>0&&p.id!=='p_envio')||S.products.find(p=>p.active&&p.price>0);const x=p&&(v>0||k==='costo'&&v>=0)?precio({k,v,rd:+val('le-r'),ex:[]},p):0;$('#le-e',w).textContent=x?'Ejemplo: '+pfull(p)+' pasa de '+money(p.price)+' a '+money(x)+'.':'';};
- function suma(){const q=$('#lx-w',w).value.trim(),k=val('lx-k'),v=parseNum(val('lx-v'));let t='',id='';if(/^rubro:/i.test(q)){const r=S.rubros.find(r=>r.kind==='rubro'&&r.name.toLowerCase()===q.slice(6).trim().toLowerCase());if(r){t='r';id=r.id;}}else{const p=S.products.find(p=>!p.archived&&(pfull(p).toLowerCase()===q.toLowerCase()||(p.barcode&&p.barcode===q)||(p.codes||[]).some(c=>c.c===q)));if(p){t='p';id=p.id;}}
-  if(!t)return w._err('Elegí el rubro o el producto de la lista que aparece al escribir.'),false;if(!(v>0)&&!(k==='costo'&&v===0))return w._err('Escribí el valor.'),false;const e=mal(k,v,1);if(e)return w._err(e),false;if(k==='fijo'&&t==='r')return w._err('El precio fijo es para un producto, no para un rubro.'),false;const i=X.findIndex(z=>z.t===t&&z.id===id),n={t,id,k,v:k==='fijo'?Math.round(v*100):v};if(i>=0)X[i]=n;else X.push(n);$('#lx-w',w).value='';$('#lx-v',w).value='';w._err('');pinta();return true;}
- let tq=0;$('#lx-w',w).addEventListener('input',e=>{const q=e.target.value;clearTimeout(tq);tq=setTimeout(()=>{if(q.trim().length<2)return;const Q=typeof invQueryParse==='function'?invQueryParse(q):null;$('#lx-l',w).innerHTML=S.rubros.filter(r=>r.kind==='rubro').map(r=>`<option value="Rubro: ${esc(r.name)}">`).join('')+S.products.filter(p=>p.active&&!p.archived&&(Q?prodMatch(p,Q):p.name.toLowerCase().includes(q.toLowerCase()))).slice(0,25).map(p=>`<option value="${esc(pfull(p))}">`).join('');},150);});
- $('#lx-ok',w).addEventListener('click',suma);w.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){X.splice(+b.dataset.x,1);pinta();}});['le-v','le-k','le-r'].forEach(i=>$('#'+i,w).addEventListener('input',ej));
- const d=$('#le-del',w);if(d)d.addEventListener('click',()=>{const n=gente(l).length;confirmBox('Eliminar lista',`Se elimina «${esc(l.name)}».${n?' '+n+(n===1?' cliente vuelve':' clientes vuelven')+' al precio normal.':''} Las ventas anteriores no cambian.`,()=>{S.customers.forEach(c=>{if(c.lista===l.id)c.lista='';});S.cfg.listas=L().filter(x=>x.id!==l.id);audit('LISTA_PRECIOS','eliminada · '+l.name);save();w.remove();V.sel='';rerender();},'Eliminar');});pinta();ej();}
-/* clientes de la lista */
-A.lsGente=el=>{const l=byId(el.dataset.id);if(!l||!can('price_lists'))return;const w=modal('Clientes · '+l.name,`<label for="lg-q">Buscar cliente para agregar</label><input id="lg-q" autocomplete="off" placeholder="Nombre, WhatsApp o CUIT"><div id="lg-r"></div><h4>En esta lista</h4><div id="lg-l"></div>`,{ok:false,cancelText:'Listo'});
- const fila=(c,on)=>`<li><span class="sp"><b>${esc(custFull(c)||'Cliente '+pad4(c.num))}</b>${!on&&c.lista?` <small class="mut">hoy en «${esc((byId(c.lista)||{name:'otra'}).name)}»</small>`:''}</span><button type="button" class="btn sm ${on?'':'gold'}" data-c="${esc(c.id)}" data-on="${on?'':1}">${on?'Quitar':'Agregar'}</button></li>`;
- const pinta=()=>{const q=val('lg-q').trim(),G=gente(l);$('#lg-l',w).innerHTML=G.length?`<ul class="ls-x">${G.map(c=>fila(c,1)).join('')}</ul>`:'<p class="mut">Todavía no hay clientes en esta lista.</p>';const n=q.toLowerCase(),d=q.replace(/\D/g,'');$('#lg-r',w).innerHTML=q.length<2?'':`<ul class="ls-x">${S.customers.filter(c=>!c.elim&&c.status!=='baja'&&c.lista!==l.id&&(custFull(c).toLowerCase().includes(n)||(d.length>=4&&((c.wa||'').replace(/\D/g,'').includes(d)||String(c.taxid||'').replace(/\D/g,'').includes(d))))).slice(0,8).map(c=>fila(c,0)).join('')||'<li class="mut">No encontré clientes con eso.</li>'}</ul>`;};
- w.addEventListener('input',e=>{if(e.target.id==='lg-q')pinta();});w.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=custById(b.dataset.c);if(!c)return;asigna(c,b.dataset.on?l.id:'');save();if(b.dataset.on)$('#lg-q',w).value='';pinta();if(curScreen==='listas')rerender();});pinta();};
-SCREENS.listas.show=()=>wsOn()&&lsOn();
-if(typeof NAV!=='undefined'){const i=NAV.findIndex(x=>x[0]==='inventario');NAV.splice(i+1,0,['listas',NAV[Math.max(0,i)][1]]);}
-try{UX_SEC_OF.listas=UX_SEC_OF.inventario||'Operación';}catch(e){}try{QS_OF.listas=QS_OF.inventario;}catch(e){}try{QS_EMO.listas='💲';}catch(e){}(window.VB_CAPA_PANTALLAS=window.VB_CAPA_PANTALLAS||[]).push('listas');
-window.LST={precio,deCli,L};
-const s=document.createElement('style');s.textContent=`.ls-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1rem}.ls-c{margin:0}.ls-c h3{margin:0}.ls-c.off{opacity:.65}.ls-0{text-align:center;padding:2rem 1rem}.ls-x{list-style:none;margin:.4rem 0;padding:0}.ls-x li{display:flex;align-items:center;gap:.7rem;padding:.45rem 0;border-bottom:1px solid var(--line)}.ls-a{display:grid;grid-template-columns:2fr 1.2fr .8fr auto;gap:.7rem;align-items:end;margin-top:.6rem}@media(max-width:700px){.ls-a{grid-template-columns:1fr 1fr}.ls-a>div:first-child{grid-column:1/-1}.ls-g{grid-template-columns:1fr}}`;document.head.appendChild(s);
-})();
 
 /* ===== V29.36 · Completar con ARCA: con el CUIT se cargan solos la razón social, la condición frente al IVA y el domicilio =====
    Sirve en la ficha del cliente, en «Receptor de la factura» del cobro y en la ficha del proveedor. Consulta la función «padron» de la nube
@@ -21647,7 +21585,7 @@ try{UX_SEC_OF.dolar=UX_SEC_OF.precios||UX_SEC_OF.inventario;}catch(e){}try{QS_OF
    También sirve para las que emulan ZPL. Medidas en puntos: 203 dpi = 8 puntos por mm; 300 dpi = 11,8. */
 (function(){
 if(typeof lbVars!=='function'||typeof A.lbPrint!=='function'||window.ZPL)return;
-const on=typeof vbMod==='function'?vbMod('zebra','Etiquetas directo a Zebra','Manda las etiquetas a una impresora Zebra por USB, sin la ventana de imprimir.',{dep:['labels'],scr:'etiquetas'}):()=>true;
+const on=typeof vbMod==='function'?vbMod('zebra','Etiquetas directo a Zebra','Manda las etiquetas a una impresora Zebra por USB, sin la ventana de imprimir.',{plan:'mayorista',dep:['labels'],scr:'etiquetas'}):()=>true;
 const hx=t=>String(t).replace(/[\^~_\\]/g,c=>'_'+c.charCodeAt(0).toString(16).toUpperCase()).replace(/[\r\n]+/g,' ');
 let gf='',gk='';
 /* logo en blanco y negro a gráfico ^GF */
